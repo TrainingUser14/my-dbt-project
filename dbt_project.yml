@@ -1,0 +1,12 @@
+name: my_analytics_project
+profile: my_snowflake_profile
+
+version: "1.0"
+config-version: 2
+
+model-paths: ["models"]
+seed-paths: ["data"]
+
+# This ensures each branch creates its own schema
+models:
+  +schema: "{{ target.schema }}_{{ env_var('GIT_BRANCH') | default('local') | replace('/', '_') | replace('-', '_') }}"

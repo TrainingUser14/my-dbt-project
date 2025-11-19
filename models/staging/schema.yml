@@ -1,0 +1,19 @@
+version: 2
+
+sources:
+  - name: raw
+    tables:
+      - name: customers
+
+models:
+  - name: stg_customers
+    tests:
+      - not_null:
+          column_name: customer_id
+      - unique:
+          column_name: customer_id
+
+  - name: mart_customers
+    tests:
+      - not_null:
+          column_name: customer_id
